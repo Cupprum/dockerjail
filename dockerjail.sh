@@ -13,6 +13,8 @@ case ${1:-} in
     docker run -it --rm \
       -v "${2:?usage: $0 run <path>}:/home/clanker/workspace:z" \
       -v "/home/x42/.ssh:/home/clanker/.ssh" \
+      -v "claude-config:/root/.claude" \
+      -v "bash-history:/root/.bash_history" \
       -e "DEEPSEEK_API_KEY=$DEEPSEEK_API_KEY" \
       clanker-jail
     ;;
