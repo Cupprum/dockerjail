@@ -9,9 +9,10 @@ ENV HISTFILE=/root/.bash_history/.bash_history \
 # Install tools
 RUN dnf update -y && dnf install -y \
     curl \
+    jq \
     unzip \
     openssh-clients \
-    jq \
+    golang \
     && dnf clean all
 
 # Download opencode
