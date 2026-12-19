@@ -9,10 +9,10 @@ case ${1:-} in
     docker build -t clanker-jail $(dirname -- "$0")
     ;;
   run)
-    # TODO: configure volumes to mount
     docker run -it --rm \
       -v "${2:?usage: $0 run <path>}:/home/clanker/workspace:z" \
-      -v "/home/x42/.ssh:/home/clanker/.ssh" \
+      -v "/home/x42/.ssh:/root/.ssh:z" \
+      -v "opencode-config:/root/.local/share/opencode" \
       -v "claude-config:/root/.claude" \
       -v "bash-history:/root/.bash_history" \
       -e "DEEPSEEK_API_KEY=$DEEPSEEK_API_KEY" \
