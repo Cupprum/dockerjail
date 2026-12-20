@@ -11,6 +11,7 @@ RUN dnf update -y && dnf install -y \
     curl \
     jq \
     unzip \
+    which \
     openssh-clients \
     golang \
     uv \
@@ -24,5 +25,8 @@ ENV PATH="${PATH}:/root/.opencode/bin"
 RUN curl -fsSL https://claude.ai/install.sh | bash
 ENV PATH="${PATH}:/root/.local/bin"
 ENV CLAUDE_CONFIG_DIR='/root/.claude'
+
+# Install Python 3.15
+RUN uv python install --default 3.15
 
 WORKDIR /home/clanker/workspace
