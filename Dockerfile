@@ -13,6 +13,7 @@ RUN dnf update -y && dnf install -y \
     unzip \
     openssh-clients \
     golang \
+    uv \
     && dnf clean all
 
 # Download opencode
